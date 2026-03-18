@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ZyroPlay</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to right, #141e30, #243b55);
+      color: white;
+    }
+
+    button {
+      padding: 15px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .red { background: red; }
+    .green { background: green; }
+    .violet { background: purple; }
+
+    #history {
+      margin-top: 20px;
+    }
+
+    .history-box {
+      display: inline-block;
+      padding: 8px;
+      margin: 5px;
+      border-radius: 5px;
+    }
+
+    .Red { background: red; }
+    .Green { background: green; }
+    .Violet { background: purple; }
+  </style>
+</head>
+
+<body>
+
+<h1>🎮 ZyroPlay</h1>
+
+<h3>💰 Balance: ₹<span id="balance">100</span></h3>
+
+<p id="timer">Time: 10</p>
+
+<button class="red" onclick="choose('Red')">Red</button>
+<button class="green" onclick="choose('Green')">Green</button>
+<button class="violet" onclick="choose('Violet')">Violet</button>
+
+<p id="result"></p>
+
+<h3>📊 History</h3>
+<div id="history"></div>
+
+<script>
+let balance = 100;
+let time = 10;
+let userChoice = "";
+let history = [];
+
+function startGame(){
+  time = 10;
+  userChoice = "";
+  document.getElementById("result").innerText = "";
+
+  let timer = setInterval(() => {
+    time--;
+    document.getElementById("timer").innerText = "Time: " + time;
+
+    if(time == 0){
+      clearInterval(timer);
+      showResult();
+      setTimeout(startGame, 3000);
+    }
+  }, 1000);
+}
+
+function choose(color){
+  userChoice = color;
+}
+
+function showResult(){
+  let colors = ["Red","Green","Violet"];
+  let result = colors[Math.floor(Math.random()*3)];
+
+  // wallet
+  if(userChoice == result){
+    balance += 20;
+    document.getElementById("result").innerText = "🎉 Win +" + 20 + " (" + result + ")";
+  } else {
+    balance -= 10;
+    document.getElementById("result").innerText = "❌ Lose -10 (" + result + ")";
+  }
+
+  document.getElementById("balance").innerText = balance;
+
+  // history add
+  history.unshift(result);
+  if(history.length > 10){
+    history.pop();
+  }
+
+  updateHistory();
+}
+
+function updateHistory(){
+  let historyDiv = document.getElementById("history");
+  historyDiv.innerHTML = "";
+
+  history.forEach(color => {
+    let box = document.createElement("span");
+    box.className = "history-box " + color;
+    box.innerText = color;
+    historyDiv.appendChild(box);
+  });
+}
+
+startGame();
+</script>
+
+</body>
+</html>
